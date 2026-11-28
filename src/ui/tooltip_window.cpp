@@ -143,9 +143,6 @@ void TooltipWindow::ComputeGeometry() {
     std::vector<DateRow> rows;
     rows.push_back({ToPersianDigits(FormatDate(content_.jalali)), content_.jalaliMonthName});
     rows.push_back({ToPersianDigits(FormatDate(content_.gregorian)), content_.gregorianMonthName});
-    if (content_.hasHijri) {
-        rows.push_back({ToPersianDigits(FormatDate(content_.hijri)), content_.hijriMonthName});
-    }
 
     // The header box is exactly as tall as the weekday line.
     int headerHeight = static_cast<int>(
@@ -549,9 +546,6 @@ gboolean TooltipWindow::HandleDraw(cairo_t* cr) {
     std::vector<DateRow> rows;
     rows.push_back({ToPersianDigits(FormatDate(content_.jalali)), content_.jalaliMonthName});
     rows.push_back({ToPersianDigits(FormatDate(content_.gregorian)), content_.gregorianMonthName});
-    if (content_.hasHijri) {
-        rows.push_back({ToPersianDigits(FormatDate(content_.hijri)), content_.hijriMonthName});
-    }
 
     // The day number column; the numeric dates sit flush right and the month
     // names left of them.
@@ -613,8 +607,8 @@ gboolean TooltipWindow::HandleDraw(cairo_t* cr) {
                       rowHeight, kMuted);
     }
 
-    // The three date rows: numeric date flush right in its column, month name
-    // to the left of it, both vertically centred.
+    // The date rows: numeric date flush right in its column, month name to
+    // the left of it, both vertically centred.
     for (size_t index = 0; index < rows.size(); ++index) {
         const double top = bodyY + rowsTop_ + (static_cast<double>(index) * rowHeight);
         DrawRightText(cr, 16.0 * s, Utf8FromWide(rows[index].date), right, top, rowHeight,

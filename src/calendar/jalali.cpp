@@ -69,33 +69,6 @@ Date GregorianToJalali(int year, int month, int day) {
     return {jalaliYear, jalaliMonth + 1, jalaliDayNumber + 1};
 }
 
-Date GregorianToHijri(int year, int month, int day) {
-    if (!IsValidGregorianDate(year, month, day)) {
-        return {};
-    }
-
-    const long long a = (14 - month) / 12;
-    const long long y = year + 4800 - a;
-    const long long m = month + (12 * a) - 3;
-    const long long julianDay =
-        day + (((153 * m) + 2) / 5) + (365 * y) + (y / 4) - (y / 100) + (y / 400) - 32045;
-
-    long long l = julianDay - 1948440 + 10632;
-    const long long n = (l - 1) / 10631;
-    l = l - (10631 * n) + 354;
-    const long long j =
-        (((10985 - l) / 5316) * ((50 * l) / 17719)) + ((l / 5670) * ((43 * l) / 15238));
-    l = l - (((30 - j) / 15) * ((17719 * j) / 50)) - ((j / 16) * ((15238 * j) / 43)) + 29;
-
-    const long long hijriMonth = (24 * l) / 709;
-    const long long hijriDay = l - ((709 * hijriMonth) / 24);
-    const long long hijriYear = (30 * n) + j - 30;
-    if (hijriYear <= 0 || hijriMonth < 1 || hijriMonth > 12 || hijriDay < 1 || hijriDay > 30) {
-        return {};
-    }
-    return {static_cast<int>(hijriYear), static_cast<int>(hijriMonth), static_cast<int>(hijriDay)};
-}
-
 std::wstring FormatDate(const Date& date) {
     wchar_t buffer[32] = {};
     std::swprintf(buffer, 32, L"%04d/%02d/%02d", date.year, date.month, date.day);

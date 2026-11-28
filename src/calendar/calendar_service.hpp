@@ -22,14 +22,12 @@ struct CalendarSnapshot {
     bool valid = false;
     Date jalali{};
     Date gregorian{};
-    Date hijri{};
     std::wstring jalaliMonthName;
-    std::wstring hijriMonthName;
     std::vector<Occasion> occasions;
     bool holiday = false;
 };
 
-// Scrapes https://www.time.ir/today on a worker thread for the three dates and
+// Scrapes https://www.time.ir/today on a worker thread for the two dates and
 // the day's events. The UI always stays responsive; when the request fails the
 // popover simply keeps the locally calculated Jalali and Gregorian dates.
 //

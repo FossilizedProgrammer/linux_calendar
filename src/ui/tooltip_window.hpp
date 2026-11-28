@@ -2,7 +2,7 @@
 
 // A compact milky-white popover that opens with the weekday name (red on
 // holidays, with a small "امروز تعطیل است" note below it), followed by the
-// official Tehran clock, the Jalali, Gregorian and Hijri dates and the day's
+// official Tehran clock, the Jalali and Gregorian dates and the day's
 // events. Every event opens in the default browser: one with its own page
 // goes to that page on time.ir, and one without a page is searched on Google.
 // The day number is set large and centred in the free band on the left, and

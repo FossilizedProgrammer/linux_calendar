@@ -32,7 +32,7 @@ cat > "$DESKTOP_DIR/linux_calendar.desktop" <<EOF
 [Desktop Entry]
 Type=Application
 Name=linux_calendar
-Comment=تاریخ خورشیدی، قمری، میلادی به همراه مناسبت‌ها و تعطیلات، بر اساس منطقهٔ زمانی رسمی تهران
+Comment=تاریخ خورشیدی و میلادی به همراه مناسبت‌ها و تعطیلات، به وقتِ تهران
 Exec=$BIN_DIR/linux_calendar
 Icon=$DATA_DIR/linux_calendar.png
 Terminal=false

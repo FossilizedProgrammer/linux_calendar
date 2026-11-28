@@ -29,14 +29,13 @@ bool SameOccasions(const std::vector<Occasion>& a, const std::vector<Occasion>& 
 }
 
 bool SameContent(const PopoverContent& a, const PopoverContent& b) {
-    return a.hasHijri == b.hasHijri && a.holiday == b.holiday && a.holidayKnown == b.holidayKnown &&
+    return a.holiday == b.holiday && a.holidayKnown == b.holidayKnown &&
            a.fromApi == b.fromApi && SameOccasions(a.occasions, b.occasions) &&
            a.jalali.year == b.jalali.year && a.jalali.month == b.jalali.month &&
            a.jalali.day == b.jalali.day && a.gregorian.year == b.gregorian.year &&
            a.gregorian.month == b.gregorian.month && a.gregorian.day == b.gregorian.day &&
-           a.hijri.year == b.hijri.year && a.hijri.month == b.hijri.month &&
-           a.hijri.day == b.hijri.day && a.jalaliMonthName == b.jalaliMonthName &&
-           a.gregorianMonthName == b.gregorianMonthName && a.hijriMonthName == b.hijriMonthName &&
+           a.jalaliMonthName == b.jalaliMonthName &&
+           a.gregorianMonthName == b.gregorianMonthName &&
            a.weekday == b.weekday && a.tehranClock == b.tehranClock &&
            a.timeSynced == b.timeSynced;
 }
@@ -47,8 +46,8 @@ bool SameDate(const Date& a, const Date& b) {
 
 bool SameSnapshot(const CalendarSnapshot& a, const CalendarSnapshot& b) {
     return a.valid == b.valid && SameDate(a.jalali, b.jalali) &&
-           SameDate(a.gregorian, b.gregorian) && SameDate(a.hijri, b.hijri) &&
-           a.jalaliMonthName == b.jalaliMonthName && a.hijriMonthName == b.hijriMonthName &&
+           SameDate(a.gregorian, b.gregorian) &&
+           a.jalaliMonthName == b.jalaliMonthName &&
            a.holiday == b.holiday && SameOccasions(a.occasions, b.occasions);
 }
 
@@ -297,8 +296,8 @@ void ClockApp::OnPoll() {
 
     // Do not open the popover with the local fallback while the first API
     // answer of the day is still on its way: when it lands a moment later the
-    // card would visibly grow by a row (the Hijri date). A short wait keeps
-    // the card stable; if the request takes longer, show the fallback anyway.
+    // card would visibly grow by the occasions section. A short wait keeps the
+    // card stable; if the request takes longer, show the fallback anyway.
     if (!tooltip_.IsVisible() && !content.fromApi && calendar_.IsPending() &&
         now - hoverSinceTick_ < kPopoverDataWaitMs) {
         return;

@@ -738,7 +738,6 @@ bool ParseTodayPage(const wstring& html, const Date& requested, CalendarSnapshot
     // site's own wording for it is not needed.
     wstring gregorianMonthName;
     ParseThreeDates(html, L"تاریخ میلادی", snapshot.gregorian, gregorianMonthName);
-    ParseThreeDates(html, L"تاریخ قمری", snapshot.hijri, snapshot.hijriMonthName);
 
     if (snapshot.jalali.year == 0) {
         snapshot.jalali = requested;
@@ -1331,12 +1330,8 @@ std::string EncodeSnapshotJson(const CalendarSnapshot& snapshot) {
     AppendJsonDate(json, snapshot.jalali);
     json += ",\n  \"gregorian\": ";
     AppendJsonDate(json, snapshot.gregorian);
-    json += ",\n  \"hijri\": ";
-    AppendJsonDate(json, snapshot.hijri);
     json += ",\n  \"jalaliMonthName\": ";
     AppendJsonString(json, snapshot.jalaliMonthName);
-    json += ",\n  \"hijriMonthName\": ";
-    AppendJsonString(json, snapshot.hijriMonthName);
     json += ",\n  \"holiday\": ";
     json += snapshot.holiday ? "true" : "false";
     json += ",\n  \"occasions\": [";
@@ -1367,29 +1362,24 @@ bool DecodeSnapshotJson(const JsonValue& root, CalendarSnapshot& out) {
     }
     const JsonValue* jalali = root.Find(L"jalali");
     const JsonValue* gregorian = root.Find(L"gregorian");
-    const JsonValue* hijri = root.Find(L"hijri");
     const JsonValue* jalaliMonthName = root.Find(L"jalaliMonthName");
-    const JsonValue* hijriMonthName = root.Find(L"hijriMonthName");
     const JsonValue* holiday = root.Find(L"holiday");
     const JsonValue* occasions = root.Find(L"occasions");
-    if (jalali == nullptr || gregorian == nullptr || hijri == nullptr ||
-        jalaliMonthName == nullptr || hijriMonthName == nullptr || holiday == nullptr ||
-        occasions == nullptr) {
+    if (jalali == nullptr || gregorian == nullptr || jalaliMonthName == nullptr ||
+        holiday == nullptr || occasions == nullptr) {
         return false;
     }
     if (jalaliMonthName->kind != JsonValue::Kind::String ||
-        hijriMonthName->kind != JsonValue::Kind::String ||
         holiday->kind != JsonValue::Kind::Boolean || occasions->kind != JsonValue::Kind::Array) {
         return false;
     }
 
     CalendarSnapshot snapshot;
     if (!jalali->AsDate(snapshot.jalali) || !gregorian->AsDate(snapshot.gregorian) ||
-        !hijri->AsDate(snapshot.hijri) || !PlausibleDate(snapshot.gregorian)) {
+        !PlausibleDate(snapshot.gregorian)) {
         return false;
     }
     snapshot.jalaliMonthName = jalaliMonthName->string;
-    snapshot.hijriMonthName = hijriMonthName->string;
     snapshot.holiday = holiday->boolean;
     for (const JsonValue& item : occasions->array) {
         const JsonValue* text = item.Find(L"text");

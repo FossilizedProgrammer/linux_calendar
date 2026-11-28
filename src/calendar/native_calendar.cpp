@@ -27,27 +27,6 @@ std::wstring GregorianMonthName(int month) {
     return kNames[month - 1];
 }
 
-std::wstring HijriMonthName(int month) {
-    static const wchar_t* const kNames[] = {
-        L"محرم",
-        L"صفر",
-        L"ربیع‌الاول",
-        L"ربیع‌الثانی",
-        L"جمادی‌الاول",
-        L"جمادی‌الثانی",
-        L"رجب",
-        L"شعبان",
-        L"رمضان",
-        L"شوال",
-        L"ذی‌القعده",
-        L"ذی‌الحجه",
-    };
-    if (month < 1 || month > 12) {
-        return {};
-    }
-    return kNames[month - 1];
-}
-
 bool SameDate(const Date& a, const Date& b) {
     return a.year == b.year && a.month == b.month && a.day == b.day;
 }
@@ -94,10 +73,6 @@ PopoverContent MakeLocalPopoverContent(const Date& today) {
     content.jalaliMonthName = JalaliMonthName(content.jalali.month);
     content.gregorianMonthName = GregorianMonthName(content.gregorian.month);
     content.weekday = WeekdayName(content.gregorian);
-    content.hijri =
-        GregorianToHijri(content.gregorian.year, content.gregorian.month, content.gregorian.day);
-    content.hasHijri = content.hijri.year > 0;
-    content.hijriMonthName = HijriMonthName(content.hijri.month);
     return content;
 }
 
@@ -114,15 +89,6 @@ PopoverContent MakePopoverContent(const CalendarSnapshot& snapshot, const Date& 
                                   ? JalaliMonthName(snapshot.jalali.month)
                                   : snapshot.jalaliMonthName;
     content.gregorianMonthName = GregorianMonthName(snapshot.gregorian.month);
-    // The API sometimes has no moon block for a day; keep the locally
-    // calculated Hijri date in that case instead of hiding the row.
-    if (snapshot.hijri.year > 0) {
-        content.hijri = snapshot.hijri;
-        content.hasHijri = true;
-        content.hijriMonthName = snapshot.hijriMonthName.empty()
-                                     ? HijriMonthName(snapshot.hijri.month)
-                                     : snapshot.hijriMonthName;
-    }
     content.weekday = WeekdayName(content.gregorian);
     content.occasions = snapshot.occasions;
     content.holiday = snapshot.holiday;

@@ -2,7 +2,7 @@
 
 // The application core: watches the cursor, opens the compact milky-white
 // popover above the MATE panel's clock with the Tehran clock, the weekday
-// name, the Jalali, Gregorian and Hijri dates and the occasions of the day,
+// name, the Jalali and Gregorian dates and the occasions of the day,
 // and keeps the tray icon and its menu.
 
 #include <functional>

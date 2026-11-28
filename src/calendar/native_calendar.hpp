@@ -11,11 +11,8 @@ namespace linux_calendar {
 struct PopoverContent {
     Date jalali{};
     Date gregorian{};
-    Date hijri{};
-    bool hasHijri = false;
     std::wstring jalaliMonthName;
     std::wstring gregorianMonthName;
-    std::wstring hijriMonthName;
     // Persian name of the weekday, e.g. "یکشنبه". Always available, also when
     // the API is offline, because it only depends on the Gregorian date.
     std::wstring weekday;
@@ -32,9 +29,9 @@ struct PopoverContent {
     bool timeSynced = false;
 };
 
-// Builds the immediate fallback for the given Tehran date (Jalali, Gregorian
-// and an approximate Hijri date). This is shown before the API responds, and
-// remains the whole popover when it is offline.
+// Builds the immediate fallback for the given Tehran date (Jalali and
+// Gregorian). This is shown before the API responds, and remains the whole
+// popover when it is offline.
 PopoverContent MakeLocalPopoverContent(const Date& today);
 
 // Merges the latest API snapshot with the given Tehran date. When the
